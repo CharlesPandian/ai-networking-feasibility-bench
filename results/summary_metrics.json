@@ -1,0 +1,32 @@
+{
+  "tier1_lorawan": {
+    "spreading_factor": 7,
+    "time_on_air_ms": 71.936,
+    "e_comm_base_mj": 30.847,
+    "e_sleep_base_mj": 53.997,
+    "N_mac_max_alpha_0_90": 2693448,
+    "N_mac_active_budget_ceiling": 8813417,
+    "corollary1_inversion_n_mac": 484254.0
+  },
+  "tier2_iiot_gateway": {
+    "mean_tx_time_ms": 0.4,
+    "mean_infer_time_ms": 0.35,
+    "lambda_crit_pkts_per_s": 1333.33,
+    "urllc_deadline_ms": 2.0,
+    "max_stable_load_drr_pkts_per_s": 2500.0
+  },
+  "tier3_mobile_uav": {
+    "comm_range_m": 250.0,
+    "network_diameter_hops": 4,
+    "t_conv_s": 46.08,
+    "v_crit_mps": 6.51,
+    "v_crit_kmh": 23.44,
+    "linear_regret_bound": "Omega(T) for v >= v_crit"
+  },
+  "tier4_cloud_sdn": {
+    "T_ctrl_crossover_s": 0.45,
+    "feasibility_status": "Inside F (rho_E=1e-5, rho_L=0.0025, rho_S=0.067)",
+    "peak_burst_packet_loss_ecmp_pct": 6.06,
+    "peak_burst_packet_loss_ai_pct": 0.55
+  }
+}

@@ -1,0 +1,41 @@
+Metadata-Version: 2.4
+Name: ai-networking-feasibility-bench
+Version: 0.1.0
+Summary: Where AI Fails in Networking: Quantitative Feasibility Envelope and Discrete-Event Evaluation
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+Requires-Dist: simpy>=4.1.1
+Requires-Dist: numpy>=1.26.0
+Requires-Dist: scipy>=1.11.0
+Requires-Dist: matplotlib>=3.8.0
+Requires-Dist: pandas>=2.1.0
+Requires-Dist: sympy>=1.12
+Requires-Dist: pytest>=8.0.0
+
+# ai-networking-feasibility-bench
+
+**Where AI Fails in Networking: A Quantitative Feasibility Envelope and Discrete-Event Evaluation Across Protocol Layers and Constrained Hardware**
+
+Targeting IEEE Transactions on Network and Service Management / IEEE Network / IEEE Internet of Things Journal.
+
+## Core Methodological Principle: Lower-Bound Infeasibility Principle
+Full-stack packet simulators (e.g., ns-3, OMNeT++) introduce stochastic PHY/MAC channel fading, interference, and contention overhead. If an AI-driven protocol mechanism already violates fundamental computational-to-communication energy bounds ($\rho_E$), inference-to-slack latency bounds ($\rho_L$), or convergence-to-coherence stationarity bounds ($\rho_S$) inside an idealized discrete-event queueing and state model (Python SimPy) where wireless channel impairments are zero, adding realistic PHY/MAC overhead in ns-3 can only degrade performance further.
+
+## Repository Structure
+```
+ai-networking-feasibility-bench/
+├── pyproject.toml
+├── requirements.txt
+├── src/
+│   └── feasibility/
+│       ├── __init__.py
+│       └── theory.py        # Analytical closed-form bounds & SymPy proofs
+└── tests/
+    └── test_theory_and_simpy.py  # Unit tests & Monte Carlo SimPy convergence
+```
+
+## Setup & Testing
+```bash
+pip install -r requirements.txt
+pytest -v -s
+```
