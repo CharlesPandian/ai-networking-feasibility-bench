@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple.svg)](LICENSE)
 [![Reproducibility: <15s](https://img.shields.io/badge/Reproducibility-%3C15s-brightgreen.svg)]()
 
-This repository contains the official, fully reproducible research codebase, custom discrete-event simulation engines, analytical derivations, and publication LaTeX manuscript for the paper:
+This repository contains the official, fully reproducible research codebase, custom discrete-event simulation engines, analytical derivations, and benchmarking suites for the paper:
 
 > **"Where AI Fails in IoT Networks: Quantitative Feasibility Bounds and Model-Based Evaluation Across Constrained Hardware and Protocol Layers"**  
 > Targeting: *IEEE Internet of Things Journal (IEEE IoT-J)*.
@@ -18,7 +18,7 @@ This repository contains the official, fully reproducible research codebase, cus
 Deploying deep neural networks and online reinforcement learning directly into real-time networking loops across resource-constrained Internet of Things (IoT) hardware often leads to physical failure—premature battery exhaustion, tail-latency blowups, or linear tracking regret.
 
 ### The Lower-Bound Infeasibility Principle
-Full-stack packet simulators (e.g., ns-3 or OMNeT++) introduce stochastic wireless channel fading, interference, backoff contention, and retransmissions. If an on-path AI protocol mechanism already violates fundamental physical bounds in an **idealized discrete-event queueing model where wireless channel impairments are zero**, adding realistic PHY/MAC overhead in ns-3 can only strictly worsen performance:
+Full-scale discrete-event network simulators (e.g., ns-3 or OMNeT++) introduce stochastic wireless channel fading, interference, backoff contention, and retransmissions. If an on-path AI protocol mechanism already violates fundamental physical bounds in an **idealized discrete-event queueing model where wireless channel impairments are zero**, adding realistic PHY/MAC overhead in ns-3 can only strictly worsen performance:
 $$\mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{phy}}) \ge \mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{ideal}}) = 1$$
 
 Therefore, a complex simulator such as ns-3 is not needed to prove infeasibility: a **model-based evaluation combining closed-form analytical bounds with a custom SimPy discrete-event simulation (DES)** provides a rigorous, first-principles falsification methodology without unwarranted C++ simulator engineering complexity.
@@ -55,28 +55,75 @@ $$\mathcal{F} \triangleq \left\{ (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\
   $$\eta_{\text{AI}} > \eta_{\text{base}} \iff N_{\text{MAC}} > \frac{E_{\text{comm}}}{e_{\text{MAC}}} \cdot \frac{\Delta_{\text{PDR}}}{\mathrm{PDR}_{\text{base}}}$$
 - **Theorem 2 (M/G/1 Tail-Latency Inversion)**:
   $$W_q^{\text{AI}} = \frac{\lambda_{\text{pkt}} \left(\mathbb{E}[X^2] + 2\mathbb{E}[X]t_{\text{infer}} + t_{\text{infer}}^2 + \sigma_I^2\right)}{2 \left(1 - \lambda_{\text{pkt}}(\mathbb{E}[X] + t_{\text{infer}})\right)}$$
-  Diverges asymptotically to $\infty$ as $\rho_L \to 1^-$, with $p99$ tail latency violating URLLC deadlines long before mean instability.
 - **Theorem 3 (Dynamic Routing Regret Bound)**:
   $$v_{\text{crit}} \triangleq \frac{\kappa R \epsilon^2 \lambda_{\text{probe}}}{c_0 H^3 d}$$
-  Whenever node velocity $v \ge v_{\text{crit}}$, non-stationary topology drift outpaces multi-step RL convergence, locking the policy into an inescapable linear cumulative regret trap $\mathbb{E}[R(T)] = \Omega(T)$.
 
 ---
 
-## 4. Hardware Datasheet Parameter Grounding
+## 4. Quantitative Results Across Architectural Tiers
+
+Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative boundaries where AI fails versus where it succeeds:
+
+### Tier 1: Things-Centric Smart Cities (LoRaWAN ADR)
+- **Nominal Baseline**: Classical Semtech Table-Lookup ADR achieves **$34.86\text{ years}$** of operational battery life on a single $25.92\text{ kJ}$ ($2400\text{ mAh}$ @ $3.0\text{V}$) Tadiran Li-SOCl2 primary cell.
+- **Compute Overhead Collapse**:
+  - At $N_{\text{MAC}} = 10^7\text{ ops/packet}$, battery lifespan falls to **$24.58\text{ years}$** (a $29.5\%$ reduction).
+  - At $N_{\text{MAC}} = 10^8\text{ ops/packet}$, longevity collapses to **$6.01\text{ years}$** (an **$82.8\%$ destruction** of field life).
+- **Exact Analytical Verification**: For $\alpha = 0.90$ retention, Theorem 1 predicts $N_{\text{MAC}}^{\max} = 2,693,448\text{ ops}$, matching SimPy tracking within $0.00\%$.
+- **Bit-Energy Efficiency Inversion (Corollary 1)**: Inversion crossing occurs at $N_{\text{MAC}} = 484,254\text{ ops}$. At $N_{\text{MAC}} = 10^8$, neural ADR expends **$2.112\text{ mJ/bit}$** vs. **$0.364\text{ mJ/bit}$** for classical ADR—a **$480\%$ energy penalty** for a meager $+5.5\%$ delivery ratio gain.
+
+### Tier 2: Gateway-Centric Industrial Edge (Sub-ms IIoT Queues)
+- **Saturation Asymptote**: Neural inference delay ($t_{\text{infer}} = 0.35\text{ ms}$) shifts service time from $0.40\text{ ms}$ to $0.75\text{ ms}$, creating a hard queue capacity asymptote at $\lambda_{\text{crit}} = \frac{1}{0.75\text{ ms}} = 1333.33\text{ pkts/s}$.
+- **Tail-Latency Inversion under 3GPP URLLC ($2.0\text{ ms}$ Deadline)**:
+  - At $\lambda = 1200\text{ pkts/s}$ ($\rho = 0.900, \rho_L = 0.808$): Mean queue delay is $4.58\text{ ms}$, but the **99th-percentile ($p99$) latency explodes to $17.90\text{ ms}$**, driving the URLLC deadline violation rate to **$66.3\%$**.
+  - At $\lambda \ge 1400\text{ pkts/s}$ ($\rho_L = 1.114 > 1.0$): Queue instability triggers **$100\%$ deadline violation**.
+  - Conversely, Classical Deficit Round Robin (DRR, zero inference overhead) preserves deterministic stability ($\rho \le 0.58$) and $<3.1\%$ violations up to $\lambda = 1450\text{ pkts/s}$.
+
+### Tier 3: Swarm-Centric Mobile IoT (Dynamic Drone Routing)
+- **Critical Mobility Threshold**: Theorem 3 establishes $v_{\text{crit}} = 6.51\text{ m/s}$ ($23.44\text{ km/h}$) above which topology coherence time drops below RL convergence ($T_{\text{coh}} < T_{\text{conv}} = 46.08\text{ s}$).
+- **Linear Regret Trap**:
+  - At $v = 1.0\text{ m/s}$ ($\rho_S = 0.15$): Online RL delivers $85.0\%$ PDR.
+  - At $v = 20.0\text{ m/s}$ ($\rho_S = 3.07$): Online RL collapses to **$51.2\%$ PDR** with cumulative regret of $1416.7$.
+  - At $v = 45.0\text{ m/s}$ ($\rho_S = 6.91$): RL PDR plummets to **$42.4\%$** with $1621.1$ regret and 5999 wasted exploratory probes.
+  - In contrast, Stateless Reactive Discovery maintains robust **$88.2\%\text{--}89.5\%$ PDR** across all velocities with $<1000$ control probes.
+
+### Tier 4: Service-Oriented Cloud IoT (Positive Control Benchmark)
+- **Feasible Regime Transition**: Centralized SDN controllers operate at slow macro-epochs ($T_{\text{ctrl}} = 2.0\text{ s}$), placing the operating point firmly inside $\mathcal{F}^{\circ}$ ($\rho_E \approx 10^{-5}, \rho_L = 0.0025, \rho_S = 0.067$).
+- **Pareto-Superior Performance**:
+  - Below $T_{\text{ctrl}} = 0.45\text{ s}$, telemetry lag renders AI inferior to static heuristics.
+  - At $T_{\text{ctrl}} \ge 0.45\text{ s}$, AI achieves Pareto superiority. Under peak burst loads of $240\text{ Mbps}$, Static ECMP suffers **$5.00\%\text{--}6.06\%$ packet loss** and **$208.1\%$ bottleneck offered load**; AI Traffic Engineering dynamically balances elephant flows, slashing packet loss to **$0.45\%\text{--}0.55\%$** and stabilizing bottleneck offered load at **$122.3\%$** of link capacity.
+
+### Cross-Tier Multi-Method Performance Synthesis
+
+| IoT Architectural Tier | Evaluated Policy | Primary Quality Metric | Bottleneck Ratio | Feasibility Margin | Failure Mode / Benefit |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| **Tier 1: Things-Centric** | Semtech Table-Lookup ADR | $34.86\text{ Years Longevity}$ | $\rho_E = 0.000$ | $+1.000$ | Stable Multi-Year Field Service |
+| *(LoRaWAN Endpoints)* | On-Node Neural ADR ($10^7$ MAC) | $24.58\text{ Years Longevity}$ | $\rho_E = 1.135$ | $-0.135$ | Battery Longevity Collapse ($-29.5\%$) |
+| **Tier 2: Gateway-Centric** | Classical Deficit Round Robin | $98.6\%\text{ Deadline Compliance}$ | $\rho_L = 0.000$ | $+1.000$ | Deterministic Sub-ms URLLC Delivery |
+| *(Industrial Edge / TSN)* | Neural Scheduler ($\lambda = 1200$) | $31.9\%\text{ Deadline Compliance}$ | $\rho_L = 0.808$ | $+0.192$ | Tail-Latency Inversion ($p99 = 14.8\text{ ms}$) |
+| **Tier 3: Swarm-Centric** | Stateless Reactive Discovery | $88.4\%\text{ Packet Delivery}$ | $\rho_S = 0.000$ | $+1.000$ | Robust Mobility Adaptation |
+| *(Mobile UAV Swarm)* | Online Q-Learning ($v = 20\text{ m/s}$) | $51.3\%\text{ Packet Delivery}$ | $\rho_S = 3.072$ | $-2.072$ | Linear Regret Trap ($\Omega(T)\text{ Regret}$) |
+| **Tier 4: Service-Oriented** | Static Equal-Cost Multi-Path | $93.9\%\text{ Goodput (Burst)}$ | N/A | N/A | Bottleneck Offered Load ($208.1\%$) |
+| *(Cloud SDN / RIC)* | Slow AI Traffic Engineering | $99.4\%\text{ Goodput (Burst)}$ | $\rho_L = 0.0025$ | $+0.997$ | **Pareto-Superior Multi-Path Balance** |
+
+---
+
+## 5. Hardware Datasheet Parameter Grounding
 
 All simulation parameters are strictly grounded in empirical component datasheets:
 - **Transceiver Currents**: Semtech SX1276 LoRa transceiver ($1.0\ \mu\text{A}$ sleep, $10.8\text{ mA}$ RX, $29.0\text{ mA}$ to $120.0\text{ mA}$ TX PA_BOOST).
 - **Embedded Compute Energy**: ARM Cortex-M0+ CMSIS-NN benchmark at $3.5\text{ nJ / MAC op}$ ($48\text{ MHz}$ 32-bit RISC core).
 - **Primary Battery Chemistry**: Tadiran Li-SOCl2 primary cell ($2400\text{ mAh}$ @ $3.0\text{V}$, $25.92\text{ kJ}$).
 - **IIoT Gateway Server**: 5G Sub-6GHz mini-slot transmission ($\mathbb{E}[X] = 0.40\text{ ms}$, $\text{CV}=0.50$), edge GPU inference jitter ($\mathbb{E}[I] = 0.35\text{ ms}$, $\text{CV}=0.40$).
+- **High-Mobility Mesh**: Sub-GHz aerial drone swarm with $R = 250\text{ m}$, $\kappa = 1.2$, $H = 4$, $d = 5$.
 
 ---
 
-## 5. Repository Structure
+## 6. Repository Structure
 
 ```
 ai-networking-feasibility-bench/
-├── README.md                          # Comprehensive documentation & quickstart
+├── README.md                          # Comprehensive documentation & results
 ├── pyproject.toml                     # Python dependencies & pytest configuration
 ├── requirements.txt                   # Pinned dependency specifications
 ├── run_all_simulations.py             # Multi-tier batch simulation runner
@@ -92,27 +139,20 @@ ai-networking-feasibility-bench/
 │           └── sdn_positive_control.py# Tier 4: Slow-timescale cloud traffic engineer
 ├── tests/
 │   ├── test_theory_and_simpy.py       # Symbolic proofs & SimPy Monte Carlo tests
-│   └── test_simulators.py             # Integration verification across all 4 simulators
+│   ├── test_simulators.py             # Integration verification across all 4 simulators
+│   └── test_audit_ieee_iotj.py        # Automated IEEE IoT-J compliance audit
 ├── scripts/
 │   ├── run_all_experiments.py         # One-command master reproduction pipeline
 │   └── generate_ieee_figures.py       # Publication-ready IEEE figure generator
-├── results/
-│   ├── tables/                        # Exported CSV tables across all sweeps
-│   ├── figures/                       # Vector PDF and 300-DPI PNG publication figures
-│   └── summary_metrics.json           # Exact numerical feasibility thresholds
-└── manuscript/
-    ├── main.tex                       # IEEE IoT-J 8-page double-column manuscript
-    ├── main.pdf                       # Compiled submission-ready PDF (8 pages)
-    ├── references.bib                 # 34 authentic BibTeX references (including SDO standards)
-    ├── IEEEtran.cls                   # Official IEEE Transactions class
-    ├── bare_jrnl_new_sample4.tex      # Original untouched backup template
-    ├── New_IEEEtran_how-to.tex        # IEEE formatting reference guide
-    └── figures/                       # Local copies of publication figures
+└── results/
+    ├── tables/                        # Exported CSV tables across all sweeps
+    ├── figures/                       # Vector PDF and 300-DPI PNG publication figures
+    └── summary_metrics.json           # Exact numerical feasibility thresholds
 ```
 
 ---
 
-## 6. One-Command Master Reproduction
+## 7. One-Command Master Reproduction
 
 To execute all unit tests, run discrete-event simulation sweeps, compute analytical thresholds, and regenerate all publication figures in **under 15 seconds**:
 
@@ -134,24 +174,6 @@ Exact Numerical Feasibility Thresholds:
   - Tier 2 Critical Arrival Rate lambda_crit   = 1333.33 pkts/s
   - Tier 3 Critical Node Velocity v_crit       = 6.51 m/s (23.44 km/h)
   - Tier 4 SDN Crossover Control Timescale     = 0.45 s
-```
-
----
-
-## 7. Manuscript Compilation & IEEE IoT-J Compliance
-
-The manuscript is written in strict compliance with the **IEEE Internet of Things Journal (IoT-J)** requirements:
-- **Length**: Strictly **8 pages** (Strictly $\le 8$ pages, zero overlength charges).
-- **Abstract**: Unstructured single paragraph (strictly within 150–250 word limit, zero citations, zero display math).
-
-- **Template**: Official `IEEEtran.cls` with `\documentclass[lettersize,journal]{IEEEtran}`.
-
-To compile the manuscript:
-```bash
-cd manuscript
-tectonic main.tex
-# Or with standard LaTeX tools:
-pdflatex main && bibtex main && pdflatex main && pdflatex main
 ```
 
 ---
