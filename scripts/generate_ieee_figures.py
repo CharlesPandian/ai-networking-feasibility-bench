@@ -222,6 +222,14 @@ def generate_figure_1(output_dir: str = "results/figures"):
     plt.close()
     print(f"  -> Generated Figure 1: {pdf_path} & {png_path}")
 
+    # Synchronize copy to manuscript/ if exists
+    ms_dir = "manuscript"
+    if os.path.exists(ms_dir):
+        import shutil
+        shutil.copy(pdf_path, os.path.join(ms_dir, "fig1_three_theorems_validation.pdf"))
+        shutil.copy(png_path, os.path.join(ms_dir, "fig1_three_theorems_validation.png"))
+        print(f"  -> Synchronized Figure 1 to {ms_dir}/")
+
 
 def generate_figure_2(output_dir: str = "results/figures"):
     """
@@ -378,13 +386,13 @@ def generate_figure_2(output_dir: str = "results/figures"):
     plt.close()
     print(f"  -> Generated Figure 2: {pdf_path} & {png_path}")
 
-    # Synchronize copy to manuscript/figures/ if exists
-    ms_fig_dir = "manuscript/figures"
-    if os.path.exists(ms_fig_dir):
+    # Synchronize copy to manuscript/ if exists
+    ms_dir = "manuscript"
+    if os.path.exists(ms_dir):
         import shutil
-        shutil.copy(pdf_path, os.path.join(ms_fig_dir, "fig2_feasibility_envelope_heatmap.pdf"))
-        shutil.copy(png_path, os.path.join(ms_fig_dir, "fig2_feasibility_envelope_heatmap.png"))
-        print(f"  -> Synchronized Figure 2 to {ms_fig_dir}/")
+        shutil.copy(pdf_path, os.path.join(ms_dir, "fig2_feasibility_envelope_heatmap.pdf"))
+        shutil.copy(png_path, os.path.join(ms_dir, "fig2_feasibility_envelope_heatmap.png"))
+        print(f"  -> Synchronized Figure 2 to {ms_dir}/")
 
 
 def generate_figure_3(output_dir: str = "results/figures"):
@@ -503,13 +511,13 @@ def generate_figure_3(output_dir: str = "results/figures"):
     plt.close()
     print(f"  -> Generated Figure 3: {pdf_path} & {png_path}")
 
-    # Synchronize copy to manuscript/figures/ if exists
-    ms_fig_dir = "manuscript/figures"
-    if os.path.exists(ms_fig_dir):
+    # Synchronize copy to manuscript/ if exists
+    ms_dir = "manuscript"
+    if os.path.exists(ms_dir):
         import shutil
-        shutil.copy(pdf_path, os.path.join(ms_fig_dir, "fig3_positive_control_sdn.pdf"))
-        shutil.copy(png_path, os.path.join(ms_fig_dir, "fig3_positive_control_sdn.png"))
-        print(f"  -> Synchronized Figure 3 to {ms_fig_dir}/")
+        shutil.copy(pdf_path, os.path.join(ms_dir, "fig3_positive_control_sdn.pdf"))
+        shutil.copy(png_path, os.path.join(ms_dir, "fig3_positive_control_sdn.png"))
+        print(f"  -> Synchronized Figure 3 to {ms_dir}/")
 
 
 def generate_all_figures():
