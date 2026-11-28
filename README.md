@@ -19,7 +19,10 @@ Deploying deep neural networks and online reinforcement learning directly into r
 
 ### The Lower-Bound Infeasibility Principle
 Full-scale discrete-event network simulators (e.g., ns-3 or OMNeT++) introduce stochastic wireless channel fading, interference, backoff contention, and retransmissions. If an on-path AI protocol mechanism already violates fundamental physical bounds in an **idealized discrete-event queueing model where wireless channel impairments are zero**, adding realistic PHY/MAC overhead in ns-3 can only strictly worsen performance:
-$$\mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{phy}}) \ge \mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{ideal}}) = 1$$
+
+$$
+\mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{phy}}) \ge \mathcal{P}_{\text{fail}}(\mathcal{M}_{\text{ideal}}) = 1
+$$
 
 Therefore, a complex simulator such as ns-3 is not needed to prove infeasibility: a **model-based evaluation combining closed-form analytical bounds with a custom SimPy discrete-event simulation (DES)** provides a rigorous, first-principles falsification methodology without unwarranted C++ simulator engineering complexity.
 
@@ -28,14 +31,28 @@ Therefore, a complex simulator such as ns-3 is not needed to prove infeasibility
 ## 2. Quantitative AI Feasibility Bounds & Feasibility Region $\mathcal{F}$
 
 An AI-driven IoT protocol mechanism is physically feasible if and only if its operating point $(\rho_E, \rho_L, \rho_S)$ resides strictly in the open interior of the feasibility region $\mathcal{F}$:
-$$\mathcal{F} \triangleq \left\lbrace (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\middle|\; \rho_E < \epsilon_E, \;\rho_L < 1, \;\rho_S < 1 \right\rbrace$$
+
+$$
+\mathcal{F} \triangleq \left\lbrace (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\middle|\; \rho_E < \epsilon_E, \;\rho_L < 1, \;\rho_S < 1 \right\rbrace
+$$
 
 1. **Computational-to-Communication Energy Ratio**:
-   $$\rho_E \triangleq \frac{E_{\text{comp}}}{E_{\text{comm}}} < \epsilon_E$$
+
+$$
+\rho_E \triangleq \frac{E_{\text{comp}}}{E_{\text{comm}}} < \epsilon_E
+$$
+
 2. **Inference-to-Slack Latency Ratio**:
-   $$\rho_L \triangleq \frac{t_{\text{infer}}}{T_{\text{slack}}} < 1.0, \quad \text{where } T_{\text{slack}} = \frac{1}{\lambda_{\text{pkt}}} - \mathbb{E}[X]$$
+
+$$
+\rho_L \triangleq \frac{t_{\text{infer}}}{T_{\text{slack}}} < 1.0, \quad \text{where } T_{\text{slack}} = \frac{1}{\lambda_{\text{pkt}}} - \mathbb{E}[X]
+$$
+
 3. **Convergence-to-Coherence Stationarity Ratio**:
-   $$\rho_S \triangleq \frac{T_{\text{conv}}}{T_{\text{coh}}} < 1.0, \quad \text{where } T_{\text{coh}} = \frac{\kappa R}{v}$$
+
+$$
+\rho_S \triangleq \frac{T_{\text{conv}}}{T_{\text{coh}}} < 1.0, \quad \text{where } T_{\text{coh}} = \frac{\kappa R}{v}
+$$
 
 ---
 
@@ -49,14 +66,30 @@ $$\mathcal{F} \triangleq \left\lbrace (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^
 | **Tier 4: Cloud SDN / RIC** | Centralized Slow-Timescale TE | Static Equal-Cost Multi-Path (ECMP) | **Positive Control** | **Pareto-Superior**: $0.55\%$ vs $6.06\%$ Loss under Elephant Bursts |
 
 ### Closed-Form Impossibility Theorems
+
 - **Theorem 1 (LoRaWAN Computational Lifespan Bound)**:
-  $$N_{\text{MAC}} \le N_{\text{MAC}}^{\max} \triangleq \left\lfloor \frac{(1 - \alpha)(E_{\text{sleep}} + E_{\text{comm}})}{\alpha \cdot e_{\text{MAC}}} \right\rfloor$$
+
+$$
+N_{\text{MAC}} \le N_{\text{MAC}}^{\max} \triangleq \left\lfloor \frac{(1 - \alpha)(E_{\text{sleep}} + E_{\text{comm}})}{\alpha \cdot e_{\text{MAC}}} \right\rfloor
+$$
+
 - **Corollary 1 (Bit-Energy Efficiency Inversion)**:
-  $$\eta_{\text{AI}} > \eta_{\text{base}} \iff N_{\text{MAC}} > \frac{E_{\text{comm}}}{e_{\text{MAC}}} \cdot \frac{\Delta_{\text{PDR}}}{\mathrm{PDR}_{\text{base}}}$$
+
+$$
+\eta_{\text{AI}} > \eta_{\text{base}} \iff N_{\text{MAC}} > \frac{E_{\text{comm}}}{e_{\text{MAC}}} \cdot \frac{\Delta_{\text{PDR}}}{\mathrm{PDR}_{\text{base}}}
+$$
+
 - **Theorem 2 (M/G/1 Tail-Latency Inversion)**:
-  $$W_q^{\text{AI}} = \frac{\lambda_{\text{pkt}} \left(\mathbb{E}[X^2] + 2\mathbb{E}[X]t_{\text{infer}} + t_{\text{infer}}^2 + \sigma_I^2\right)}{2 \left(1 - \lambda_{\text{pkt}}(\mathbb{E}[X] + t_{\text{infer}})\right)}$$
+
+$$
+W_q^{\text{AI}} = \frac{\lambda_{\text{pkt}} \left(\mathbb{E}[X^2] + 2\mathbb{E}[X]t_{\text{infer}} + t_{\text{infer}}^2 + \sigma_I^2\right)}{2 \left(1 - \lambda_{\text{pkt}}(\mathbb{E}[X] + t_{\text{infer}})\right)}
+$$
+
 - **Theorem 3 (Dynamic Routing Regret Bound)**:
-  $$v_{\text{crit}} \triangleq \frac{\kappa R \epsilon^2 \lambda_{\text{probe}}}{c_0 H^3 d}$$
+
+$$
+v_{\text{crit}} \triangleq \frac{\kappa R \epsilon^2 \lambda_{\text{probe}}}{c_0 H^3 d}
+$$
 
 ---
 
