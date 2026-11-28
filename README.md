@@ -64,6 +64,12 @@ $$\mathcal{F} \triangleq \left\{ (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\
 
 Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative boundaries where AI fails versus where it succeeds:
 
+<p align="center">
+  <img src="results/figures/fig1_three_theorems_validation.png" alt="Validation of Three Failure Theorems (Tiers 1, 2, 3)" width="900">
+  <br>
+  <em>Figure 1: Quantitative discrete-event Monte Carlo validation of the three failure theorems. <b>(a) Tier 1</b>: LoRaWAN battery longevity collapse under compute overhead (Theorem 1). <b>(b) Tier 2</b>: M/G/1 queue capacity asymptote and tail-latency explosion under 3GPP URLLC deadlines (Theorem 2). <b>(c) Tier 3</b>: Drone swarm routing failure and linear regret trap across flight velocity (Theorem 3).</em>
+</p>
+
 ### Tier 1: Things-Centric Smart Cities (LoRaWAN ADR)
 - **Nominal Baseline**: Classical Semtech Table-Lookup ADR achieves **$34.86\text{ years}$** of operational battery life on a single $25.92\text{ kJ}$ ($2400\text{ mAh}$ @ $3.0\text{V}$) Tadiran Li-SOCl2 primary cell.
 - **Compute Overhead Collapse**:
@@ -93,10 +99,16 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
   - Below $T_{\text{ctrl}} = 0.45\text{ s}$, telemetry lag renders AI inferior to static heuristics.
   - At $T_{\text{ctrl}} \ge 0.45\text{ s}$, AI achieves Pareto superiority. Under peak burst loads of $240\text{ Mbps}$, Static ECMP suffers **$5.00\%\text{--}6.06\%$ packet loss** and **$208.1\%$ bottleneck offered load**; AI Traffic Engineering dynamically balances elephant flows, slashing packet loss to **$0.45\%\text{--}0.55\%$** and stabilizing bottleneck offered load at **$122.3\%$** of link capacity.
 
+<p align="center">
+  <img src="results/figures/fig3_positive_control_sdn.png" alt="Tier 4 Cloud SDN Positive Control" width="850">
+  <br>
+  <em>Figure 3: Tier 4 Positive Control: Centralized Cloud SDN / RIC Traffic Engineering under burst traffic. <b>(a)</b> Dynamic multipath load balancing stabilizes bottleneck offered load at $122.3\%$ of capacity vs. $208.1\%$ for static ECMP under elephant flow bursts. <b>(b)</b> Flow-balancing failure rate reduction across control epoch timescales ($T_{\text{ctrl}} \ge 0.45\text{ s}$).</em>
+</p>
+
 ### Cross-Tier Multi-Method Performance Synthesis
 
 | IoT Architectural Tier | Evaluated Policy | Primary Quality Metric | Bottleneck Ratio | Feasibility Margin | Failure Mode / Benefit |
-| :--- | :--- | :---: | :---: | :---: | :--- |
+| :--- | :--- | :--- | :---: | :---: | :--- |
 | **Tier 1: Things-Centric** | Semtech Table-Lookup ADR | $34.86\text{ Years Longevity}$ | $\rho_E = 0.000$ | $+1.000$ | Stable Multi-Year Field Service |
 | *(LoRaWAN Endpoints)* | On-Node Neural ADR ($10^7$ MAC) | $24.58\text{ Years Longevity}$ | $\rho_E = 1.135$ | $-0.135$ | Battery Longevity Collapse ($-29.5\%$) |
 | **Tier 2: Gateway-Centric** | Classical Deficit Round Robin | $98.6\%\text{ Deadline Compliance}$ | $\rho_L = 0.000$ | $+1.000$ | Deterministic Sub-ms URLLC Delivery |
@@ -105,6 +117,12 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
 | *(Mobile UAV Swarm)* | Online Q-Learning ($v = 20\text{ m/s}$) | $51.3\%\text{ Packet Delivery}$ | $\rho_S = 3.072$ | $-2.072$ | Linear Regret Trap ($\Omega(T)\text{ Regret}$) |
 | **Tier 4: Service-Oriented** | Static Equal-Cost Multi-Path | $93.9\%\text{ Goodput (Burst)}$ | N/A | N/A | Bottleneck Offered Load ($208.1\%$) |
 | *(Cloud SDN / RIC)* | Slow AI Traffic Engineering | $99.4\%\text{ Goodput (Burst)}$ | $\rho_L = 0.0025$ | $+0.997$ | **Pareto-Superior Multi-Path Balance** |
+
+<p align="center">
+  <img src="results/figures/fig2_feasibility_envelope_heatmap.png" alt="Unified Feasibility Phase Diagram" width="850">
+  <br>
+  <em>Figure 2: The Unified Feasibility Phase Diagram and Corollary 1 Inversion Boundary across the three-dimensional bottleneck metric space $(\rho_E, \rho_L, \rho_S)$. All four architectural tiers are mapped against the theoretical feasibility boundary $\mathcal{F}$ and the bit-energy inversion hypersurface.</em>
+</p>
 
 ---
 
