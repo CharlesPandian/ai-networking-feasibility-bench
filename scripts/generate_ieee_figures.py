@@ -467,10 +467,10 @@ def generate_figure_3(output_dir: str = "results/figures"):
     # -------------------------------------------------------------------------
     ax2 = axes[1]
     categories = [
-        "Tier 1: LoRaWAN\nLifespan Retention",
-        "Tier 2: IIoT Gateway\nDeadline Compliance",
-        "Tier 3: Mobile UAV\nPacket Delivery",
-        "Tier 4: Cloud SDN\nNormalized Goodput",
+        "Tier 1: LoRaWAN\nLifespan\nRetention",
+        "Tier 2: IIoT Gateway\nDeadline\nCompliance",
+        "Tier 3: Mobile UAV\nPacket\nDelivery",
+        "Tier 4: Cloud SDN\nNormalized\nGoodput",
     ]
 
     # Normalized performance metrics (0 to 1):
@@ -496,7 +496,7 @@ def generate_figure_3(output_dir: str = "results/figures"):
         ax2.text(x[i], y_pos, f"{sign}{d:.1f}%", ha="center", va="bottom", fontsize=7.5, weight="bold", color=color)
 
     ax2.set_xticks(x)
-    ax2.set_xticklabels(categories, fontsize=7.5)
+    ax2.set_xticklabels(categories, fontsize=6.8)
     ax2.set_ylim(0, 1.35)
     ax2.set_ylabel("Normalized Performance Metric")
     ax2.set_title("(b) Cross-Domain Multi-Tier Feasibility Benchmark", loc="left", fontweight="bold")

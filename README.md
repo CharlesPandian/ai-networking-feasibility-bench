@@ -136,8 +136,8 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
 
 | IoT Architectural Tier | Evaluated Policy | Primary Quality Metric | Bottleneck Ratio | Feasibility Margin | Failure Mode / Benefit |
 | :--- | :--- | :--- | :---: | :---: | :--- |
-| **Tier 1: Things-Centric** | Semtech Table-Lookup ADR | $34.86\text{ Years Longevity}$ | $\rho_E = 0.000$ | $+1.000$ | Stable Multi-Year Field Service |
-| *(LoRaWAN Endpoints)* | On-Node Neural ADR ($10^7$ MAC) | $24.58\text{ Years Longevity}$ | $\rho_E = 1.135$ | $-0.135$ | Battery Longevity Collapse ($-29.5\%$) |
+| **Tier 1: Things-Centric** | Semtech Table-Lookup ADR | $34.86\text{ Years Longevity}$ | $\rho_E = 0.000$ | $+1.000^*$ | Stable Multi-Year Field Service |
+| *(LoRaWAN Endpoints)* | On-Node Neural ADR ($10^7$ MAC) | $24.58\text{ Years Longevity}$ | $\rho_E = 1.135$ | $-0.135^*$ | Battery Longevity Collapse ($-29.5\%$) |
 | **Tier 2: Gateway-Centric** | Classical Deficit Round Robin | $98.6\%\text{ Deadline Compliance}$ | $\rho_L = 0.000$ | $+1.000$ | Deterministic Sub-ms URLLC Delivery |
 | *(Industrial Edge / TSN)* | Neural Scheduler ($\lambda = 1200$) | $31.9\%\text{ Deadline Compliance}$ | $\rho_L = 0.808$ | $+0.192^\dagger$ | SLA-Infeasible: Tail Inversion ($p99 = 14.8\text{ ms}$) |
 | **Tier 3: Swarm-Centric** | Stateless Reactive Discovery | $88.4\%\text{ Packet Delivery}$ | $\rho_S = 0.000$ | $+1.000$ | Robust Mobility Adaptation |
@@ -145,7 +145,7 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
 | **Tier 4: Service-Oriented** | Static Equal-Cost Multi-Path | $93.9\%\text{ Goodput (Burst)}$ | N/A | N/A | Bottleneck Offered Load ($208.1\%$) |
 | *(Cloud SDN / RIC)* | Slow AI Traffic Engineering | $99.4\%\text{ Goodput (Burst)}$ | $\rho_L = 0.0025$ | $+0.997$ | **Pareto-Superior Multi-Path Balance** |
 
-*($^\dagger$While the queue remains mean-stable ($\rho_L < 1$), Tier 2 is SLA-infeasible due to tail-latency inversion breaching the $2.0\text{ ms}$ URLLC deadline).*
+*($^*$Tier 1 margin is relative to the active-budget ceiling $\epsilon_E = 1.0$; evaluated against $\epsilon_E = 0.25$, margin is $-0.885$; $^\dagger$while the queue remains mean-stable ($\rho_L < 1$), Tier 2 is SLA-infeasible due to tail-latency inversion breaching the $2.0\text{ ms}$ URLLC deadline).*
 
 ---
 
