@@ -276,7 +276,7 @@ def generate_figure_2(output_dir: str = "results/figures"):
     # Overlay Real-World Protocol Tasks across all 4 canonical tiers
     tasks = [
         {
-            "name": "Tier 2: Sub-ms 5G Scheduler\n(Infeasible: $\\rho_L = 0.88$)",
+            "name": "Tier 2: Sub-ms 5G Scheduler\n(SLA-Infeasible: $\\rho_L = 0.808$)",
             "x": 0.0005, "y": 2e-4, "color": "darkred", "marker": "X", "s": 65,
             "xytext": (14, 16), "ha": "left"
         },
