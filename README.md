@@ -182,7 +182,8 @@ ai-networking-feasibility-bench/
 │   └── test_audit_ieee_iotj.py        # Automated IEEE IoT-J compliance audit
 ├── scripts/
 │   ├── run_all_experiments.py         # One-command master reproduction pipeline
-│   └── generate_ieee_figures.py       # Publication-ready IEEE figure generator
+│   ├── generate_ieee_figures.py       # Publication-ready IEEE figure generator
+│   └── compile_manuscript.sh          # Automated manuscript compiler & cleanup
 └── results/
     ├── tables/                        # Exported CSV tables across all sweeps
     ├── figures/                       # Vector PDF and 300-DPI PNG publication figures
