@@ -99,12 +99,6 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
   - Below $T_{\text{ctrl}} = 0.45\text{ s}$, telemetry lag renders AI inferior to static heuristics.
   - At $T_{\text{ctrl}} \ge 0.45\text{ s}$, AI achieves Pareto superiority. Under peak burst loads of $240\text{ Mbps}$, Static ECMP suffers **$5.00\%\text{--}6.06\%$ packet loss** and **$208.1\%$ bottleneck offered load**; AI Traffic Engineering dynamically balances elephant flows, slashing packet loss to **$0.45\%\text{--}0.55\%$** and stabilizing bottleneck offered load at **$122.3\%$** of link capacity.
 
-<p align="center">
-  <img src="results/figures/fig3_positive_control_sdn.png" alt="Tier 4 Cloud SDN Positive Control" width="850">
-  <br>
-  <em>Figure 3: Tier 4 Positive Control: Centralized Cloud SDN / RIC Traffic Engineering under burst traffic. <b>(a)</b> Dynamic multipath load balancing stabilizes bottleneck offered load at $122.3\%$ of capacity vs. $208.1\%$ for static ECMP under elephant flow bursts. <b>(b)</b> Flow-balancing failure rate reduction across control epoch timescales ($T_{\text{ctrl}} \ge 0.45\text{ s}$).</em>
-</p>
-
 ### Cross-Tier Multi-Method Performance Synthesis
 
 | IoT Architectural Tier | Evaluated Policy | Primary Quality Metric | Bottleneck Ratio | Feasibility Margin | Failure Mode / Benefit |
@@ -117,12 +111,6 @@ Our model-based discrete-event Monte Carlo evaluations reveal stark quantitative
 | *(Mobile UAV Swarm)* | Online Q-Learning ($v = 20\text{ m/s}$) | $51.3\%\text{ Packet Delivery}$ | $\rho_S = 3.072$ | $-2.072$ | Linear Regret Trap ($\Omega(T)\text{ Regret}$) |
 | **Tier 4: Service-Oriented** | Static Equal-Cost Multi-Path | $93.9\%\text{ Goodput (Burst)}$ | N/A | N/A | Bottleneck Offered Load ($208.1\%$) |
 | *(Cloud SDN / RIC)* | Slow AI Traffic Engineering | $99.4\%\text{ Goodput (Burst)}$ | $\rho_L = 0.0025$ | $+0.997$ | **Pareto-Superior Multi-Path Balance** |
-
-<p align="center">
-  <img src="results/figures/fig2_feasibility_envelope_heatmap.png" alt="Unified Feasibility Phase Diagram" width="850">
-  <br>
-  <em>Figure 2: The Unified Feasibility Phase Diagram and Corollary 1 Inversion Boundary across the three-dimensional bottleneck metric space $(\rho_E, \rho_L, \rho_S)$. All four architectural tiers are mapped against the theoretical feasibility boundary $\mathcal{F}$ and the bit-energy inversion hypersurface.</em>
-</p>
 
 ---
 
