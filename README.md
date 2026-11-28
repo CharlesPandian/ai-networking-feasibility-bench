@@ -28,7 +28,7 @@ Therefore, a complex simulator such as ns-3 is not needed to prove infeasibility
 ## 2. Quantitative AI Feasibility Bounds & Feasibility Region $\mathcal{F}$
 
 An AI-driven IoT protocol mechanism is physically feasible if and only if its operating point $(\rho_E, \rho_L, \rho_S)$ resides strictly in the open interior of the feasibility region $\mathcal{F}$:
-$$\mathcal{F} \triangleq \left\{ (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\middle|\; \rho_E < \epsilon_E, \;\rho_L < 1, \;\rho_S < 1 \right\}$$
+$$\mathcal{F} \triangleq \left\lbrace (\rho_E, \rho_L, \rho_S) \in \mathbb{R}_+^3 \;\middle|\; \rho_E < \epsilon_E, \;\rho_L < 1, \;\rho_S < 1 \right\rbrace$$
 
 1. **Computational-to-Communication Energy Ratio**:
    $$\rho_E \triangleq \frac{E_{\text{comp}}}{E_{\text{comm}}} < \epsilon_E$$
